@@ -48,6 +48,12 @@ public class CastelProtocolDecoderTest extends ProtocolTest {
         verifyAttribute(decoder, binary(query), "workMode", "HeavyDuty");
         verifyAttribute(decoder, binary(query), Position.KEY_VIN, "MALC381CMKM567148");
 
+        // 0xB004, the answer to a 0x3004 relay command (frame from the vendor):
+        // seq 0, one action, 0x04 = cut, flag 1 = success.
+        verifyAttribute(decoder, binary(
+                "40402400043231335750323031383030313038380000000000b004000001040180530d0a"),
+                Position.KEY_RESULT, "b004:0000010401");
+
     }
 
     @Test

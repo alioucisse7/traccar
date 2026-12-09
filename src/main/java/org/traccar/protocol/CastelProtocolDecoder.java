@@ -368,6 +368,7 @@ public class CastelProtocolDecoder extends BaseProtocolDecoder {
     public static final short MSG_SC_SET_RESPONSE = (short) 0xA001;
     public static final short MSG_SC_QUERY_RESPONSE = (short) 0xA002;
     public static final short MSG_SC_CURRENT_LOCATION = (short) 0xB001;
+    public static final short MSG_SC_SWITCH_RESPONSE = (short) 0xB004;
 
     public static final short MSG_CC_LOGIN = 0x4001;
     public static final short MSG_CC_LOGIN_RESPONSE = (short) 0x8001;
@@ -992,6 +993,14 @@ public class CastelProtocolDecoder extends BaseProtocolDecoder {
                     }
                 }
 
+                return position;
+
+            case MSG_SC_SWITCH_RESPONSE:
+                // The answer to a 0x3004 relay command (cut / restore): cmd_seq,
+                // action count, then action + success flag per action. Kept whole,
+                // as hex, like 0xA001, for the platform to read.
+                position = createPosition(deviceSession);
+                position.set(Position.KEY_RESULT, "b004:" + contentHex(buf));
                 return position;
 
             default:
